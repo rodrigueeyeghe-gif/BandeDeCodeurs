@@ -8,6 +8,8 @@ class Personnage:
         self.force = force
         self.intelligence = intelligence
         
+        print(tabulate(table, tablefmt="fancy_grid"))
+        
     def afficher_info(self):
         print(f"Nom: {self.nom}")
         print(f"Classe: {self.classe}")
@@ -17,9 +19,14 @@ class Personnage:
         print(f"Intelligence: {self.intelligence}")
         
    def attaquer(self, cible):
-       print(f"{self, nom} attaque{cible, nom}!")
-       degats = self.force * 2
-       cible.subir_degats(degats)
+       if self.arme:
+           print(f"{self, nom} attaque{cible, nom} avec {self.arme.nom}!")
+           degats = self.force * 2 + self.arme.degats
+       else:
+           print(f"{self, nom} attaque{cible, nom}!")
+           degats = self.force*2
+           
+      cible.subir_degats(degats)
        
    def subir_degats(self, degats):
        self.point_de_vie -> degats
