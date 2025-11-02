@@ -1,3 +1,4 @@
+from tabulate import tabulate
 class Personnage:
     def_init_(self, nom, classe, niveau, point_de_vie, force, intelligence):
         self.nom = nom
